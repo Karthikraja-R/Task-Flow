@@ -1,6 +1,6 @@
 const express = require("express");
 const Task = require("../models/task");
-const authMiddleware = require('../middleware/authMiddleware');
+const authMiddleware = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
@@ -55,4 +55,5 @@ router.delete("/:id", auth, async (req, res) => {
 });
 
 module.exports = router;
+
 
