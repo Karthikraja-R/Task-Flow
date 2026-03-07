@@ -1,3 +1,5 @@
+const authRoutes = require("./routes/authRoutes");
+const taskRoutes = require("./routes/taskRoute");
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
@@ -17,3 +19,4 @@ app.use("/api/tasks", require("./routes/taskRoute"));
 
 const PORT = 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+
