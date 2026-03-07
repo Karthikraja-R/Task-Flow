@@ -3,8 +3,6 @@ const router = express.Router();
 const auth = require("../middleware/authMiddleware");
 const Task = require("../models/task");
 
-const router = express.Router();
-
 // Create Task
 router.post("/", auth, async (req, res) => {
     try {
@@ -20,7 +18,7 @@ router.post("/", auth, async (req, res) => {
     }
 });
 
-// Get All Tasks (for logged in user)
+// Get All Tasks
 router.get("/", auth, async (req, res) => {
     try {
         const tasks = await Task.find({ user: req.user.id });
@@ -38,7 +36,6 @@ router.put("/:id", auth, async (req, res) => {
             req.body,
             { new: true }
         );
-
         res.json(task);
     } catch (err) {
         res.status(500).json({ error: err.message });
@@ -56,6 +53,3 @@ router.delete("/:id", auth, async (req, res) => {
 });
 
 module.exports = router;
-
-
-
